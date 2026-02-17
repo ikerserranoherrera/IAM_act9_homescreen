@@ -1,122 +1,210 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MiHomeApp());
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MiHomeApp extends StatelessWidget {
+  const MiHomeApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: PantallaInicio(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+class PantallaInicio extends StatelessWidget {
+  const PantallaInicio({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+      body: Stack(
+        children: [
+          // 1. Imagen de Fondo
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: NetworkImage('https://picsum.photos/id/10/800/1200'), 
+                fit: BoxFit.cover,
+              ),
             ),
+          ),
+          Container(color: Colors.black.withOpacity(0.3)),
+
+          // 2. Contenido de los Widgets
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+              child: Column(
+                children: [
+                  // FILA 1: Calendario y Clima
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _widgetContenedor(
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('FEB 2026', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                              Text('17', style: TextStyle(color: Colors.white, fontSize: 45, fontWeight: FontWeight.bold)),
+                              Text('MAR', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                            ],
+                          ),
+                        ),
+                        _widgetContenedor(
+                          color: Colors.transparent, 
+                          child: const Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text('17°', style: TextStyle(color: Colors.white, fontSize: 40)),
+                                  Icon(Icons.wb_sunny, color: Colors.yellow, size: 30),
+                                ],
+                              ),
+                              Text('Ciudad Juárez', style: TextStyle(color: Colors.white, fontSize: 14)),
+                              SizedBox(height: 10),
+                              Text('8:25', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w300)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // FILA 2: Batería e Imagen (Chiapaneco)
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _widgetContenedor(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              _progresoCircular('89', Icons.battery_std),
+                              _progresoCircular('90', Icons.headphones),
+                            ],
+                          ),
+                        ),
+                        _widgetContenedor(
+                          padding: 0,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(25),
+                            child: Image.network(
+                              'https://raw.githubusercontent.com/ikerserranoherrera/imagebes-para-flutter-6I-11-02-26/refs/heads/main/chiapaneco.jpg', 
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // FILA 3: Almacenamiento y Aplicaciones
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _widgetContenedor(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const CircleAvatar(
+                                backgroundColor: Colors.blueAccent,
+                                child: Icon(Icons.cleaning_services, color: Colors.white),
+                              ),
+                              const SizedBox(height: 15),
+                              _barraProgreso('79,1 GB', Colors.cyan),
+                              const SizedBox(height: 8),
+                              _barraProgreso('5,4 GB', Colors.indigoAccent),
+                            ],
+                          ),
+                        ),
+                        // BLOQUE DE LAS 4 APLICACIONES (Sustituye al SizedBox anterior)
+                        Expanded(
+                          child: GridView.count(
+                            crossAxisCount: 2,
+                            padding: const EdgeInsets.all(10),
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 10,
+                            physics: const NeverScrollableScrollPhysics(),
+                            children: [
+                              _iconoAppSimple(Icons.music_note, Colors.black), 
+                              _iconoAppSimple(Icons.camera_alt, Colors.white70),
+                              _iconoAppSimple(Icons.star, Colors.yellow),
+                              _iconoAppSimple(Icons.phone, Colors.blue),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- WIDGETS REUTILIZABLES ---
+
+  Widget _widgetContenedor({required Widget child, Color? color, double padding = 15}) {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.all(10),
+        padding: EdgeInsets.all(padding),
+        decoration: BoxDecoration(
+          color: color ?? Colors.black.withOpacity(0.7),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: child,
+      ),
+    );
+  }
+
+  Widget _iconoAppSimple(IconData icono, Color color) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Icon(icono, color: color, size: 30),
+    );
+  }
+
+  Widget _progresoCircular(String valor, IconData icono) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox(
+              width: 50, height: 50,
+              child: CircularProgressIndicator(value: double.parse(valor)/100, color: Colors.greenAccent, strokeWidth: 6, backgroundColor: Colors.white10),
+            ),
+            Icon(icono, color: Colors.white, size: 18),
           ],
         ),
+        const SizedBox(height: 5),
+        Text(valor, style: const TextStyle(color: Colors.white, fontSize: 12)),
+      ],
+    );
+  }
+
+  Widget _barraProgreso(String texto, Color color) {
+    return Container(
+      height: 25,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5)),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Icon(Icons.pie_chart, size: 12, color: Colors.white),
+          Text(texto, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+        ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
